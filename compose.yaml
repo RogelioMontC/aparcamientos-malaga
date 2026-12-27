@@ -1,0 +1,28 @@
+services:
+  bd:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: aparcamientos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta en el fichero .env}
+    ports:
+      # Puerto 5433 en Windows, porque el 5432 ya lo usa tu PostgreSQL.
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d aparcamientos"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - datos_aparcamiento:/var/lib/postgresql
+
+  aparcamientos:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@bd:5432/aparcamientos
+      TZ: Europe/Madrid
+    depends_on:
+      bd:
+        condition: service_healthy
+
+volumes:
+  datos_aparcamiento:

@@ -5,8 +5,6 @@ from aparcamientos.modelo import Lectura
 
 def crear_lecturas(filas: list[dict[str, str]], capturada_en: datetime) -> list[Lectura]:
     """Convierte las filas del CSV en objetos Lectura."""
-    # TAREA 2: ahora mismo una fila incorrecta detiene el programa.
-    # Decide qué hacer si "libres" no es un número, es negativo o falta el "id".
     lectura = []
     for fila in filas:
         try:

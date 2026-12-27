@@ -9,7 +9,6 @@ CREATE TABLE IF NOT EXISTS aparcamiento (
     longitud  double precision
 );
 
--- TAREA 1: crea aquí la tabla lectura.
 CREATE TABLE IF NOT EXISTS lectura (
     id_aparcamiento text REFERENCES aparcamiento(id),
     hora_captura    timestamptz,
