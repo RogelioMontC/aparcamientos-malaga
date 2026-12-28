@@ -1,0 +1,28 @@
+name: Recoger lecturas
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  packages: read
+
+jobs:
+  recoger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Iniciar sesión en el registro de imágenes
+        run: echo "$TOKEN" | docker login ghcr.io -u "$USUARIO" --password-stdin
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USUARIO: ${{ github.actor }}
+      - name: Ejecutar la imagen para recoger lecturas
+        run: |
+          docker run --rm \
+            -e TZ=Europe/Madrid \
+            -e DATABASE_URL \
+            ghcr.io/rogeliomontc/aparcamientos-malaga:latest
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
