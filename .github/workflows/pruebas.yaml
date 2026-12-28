@@ -37,3 +37,22 @@ jobs:
         run: python -m pytest
         env:
           DATABASE_URL_PRUEBAS: postgresql://postgres:pruebas@localhost:5432/aparcamientos_pruebas
+
+  publicar:
+    needs: pruebas
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Iniciar sesión en el registro de imágenes
+        run: echo "$TOKEN" | docker login ghcr.io -u "$USUARIO" --password-stdin
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USUARIO: ${{ github.actor }}
+      - name: Construir y publicar la imagen
+        run: |
+          docker build -t ghcr.io/rogeliomontc/aparcamientos-malaga:latest .
+          docker push ghcr.io/rogeliomontc/aparcamientos-malaga:latest
