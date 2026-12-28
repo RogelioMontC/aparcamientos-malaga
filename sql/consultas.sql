@@ -50,7 +50,7 @@ ORDER BY lectura.id_aparcamiento, tipo_dia;
 
 -- 4. ¿Cuántas ejecuciones ha habido cada día, cuántas fallaron y cuántas lecturas nuevas guardaron?
 
-SELECT CAST(hora_ejecucion AT TIME ZONE 'Europe/Madrid' AS DATE) AS dia,
+SELECT CAST(iniciada_en AT TIME ZONE 'Europe/Madrid' AS DATE) AS dia,
     COUNT(*) AS ejecuciones,
     COUNT(error) AS fallos,
     SUM(lecturas_nuevas) AS lecturas_nuevas
