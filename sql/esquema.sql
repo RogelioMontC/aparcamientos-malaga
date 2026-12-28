@@ -15,3 +15,10 @@ CREATE TABLE IF NOT EXISTS lectura (
     plazas_libres   integer NOT NULL CHECK (plazas_libres >= 0),
     PRIMARY KEY (id_aparcamiento, hora_captura)
 );
+
+CREATE TABLE IF NOT EXISTS ejecucion (
+    id              bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    iniciada_en     timestamptz NOT NULL,
+    lecturas_nuevas integer NOT NULL,
+    error           text
+);

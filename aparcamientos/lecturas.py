@@ -29,3 +29,8 @@ def crear_lecturas(filas: list[dict[str, str]], capturada_en: datetime) -> list[
             print(error)
     
     return lectura
+
+def comprobar_lecturas(lecturas: list[Lectura]) -> None:
+    ## Comprueba que la si la lista esta vacía, lanza un error con un mensaje claro.
+    if not lecturas:
+        raise RuntimeError("No se han recibido lecturas")

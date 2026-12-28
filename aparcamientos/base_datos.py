@@ -3,6 +3,7 @@ from pathlib import Path
 
 import psycopg
 from dotenv import load_dotenv
+from datetime import datetime
 
 from aparcamientos.modelo import Lectura
 
@@ -39,8 +40,8 @@ class RepositorioAparcamientos:
                 """,
                 filas,
             )
-
-    def guardar_lecturas(self, lecturas: list[Lectura]) -> None:
+            
+    def guardar_lecturas(self, lecturas: list[Lectura]) -> int:
         """Inserta las lecturas sin duplicar las que ya existen."""
         with self.conexion.cursor() as cursor:
             cursor.executemany(
@@ -66,4 +67,15 @@ class RepositorioAparcamientos:
                     for lectura in lecturas
                 ]
             )
-        
+            return cursor.rowcount  # Devuelve el número de filas insertadas
+ 
+    def registrar_ejecucion(self, iniciada_en: datetime, lecturas_nuevas: int, error: str | None) -> None:
+        """Registra la ejecución del programa en la tabla ejecucion."""
+        with self.conexion.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO ejecucion (iniciada_en, lecturas_nuevas, error)
+                VALUES (%s, %s, %s)
+                """,
+                (iniciada_en, lecturas_nuevas, error),
+            )
